@@ -35,7 +35,7 @@ int main()
     student s1;
     s1.name="Jayesh";
     s1.age=18;
-    s1.contact="6152637098";
+    s1.contact="jayesh.student@example.com";
     s1.rollno=74;
     s1.branch="SOAI AIML";
 
