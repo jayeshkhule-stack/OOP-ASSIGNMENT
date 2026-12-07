@@ -1,13 +1,19 @@
-// Experiment 12: Generic class to store and display data (class template)
 #include <iostream>
+#include <string>
 using namespace std;
 
 template <class T>
 class Data {
     T value;
+
 public:
-    void setData(T v) { value = v; }
-    void display() { cout << "Data: " << value << endl; }
+    void getData(T v) {
+        value = v;
+    }
+
+    void display() {
+        cout << "Data: " << value << endl;
+    }
 };
 
 int main() {
@@ -15,12 +21,13 @@ int main() {
     Data<float> d2;
     Data<string> d3;
 
-    d1.setData(77);
-    d2.setData(92.5);
-    d3.setData("Jayesh");
+    d1.getData(77);
+    d2.getData(92.5);
+    d3.getData("Jayesh");
 
     d1.display();
     d2.display();
     d3.display();
+
     return 0;
 }
