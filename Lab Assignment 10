@@ -1,0 +1,15 @@
+// Experiment 10: Generic function to find larger of two values (function template)
+#include <iostream>
+using namespace std;
+
+template <typename T>
+T findLarger(T a, T b) {
+    return (a > b) ? a : b;
+}
+
+int main() {
+    cout << "Larger marks: " << findLarger(85, 92) << endl;
+    cout << "Larger price: " << findLarger(499.50, 399.99) << endl;
+    cout << "Larger sensor reading: " << findLarger(36.5, 37.2) << endl;
+    return 0;
+}
