@@ -1,0 +1,31 @@
+// Experiment 11: Generic swap function (function template)
+#include <iostream>
+using namespace std;
+
+template <typename T>
+void swapValues(T &a, T &b) {
+    T temp = a;
+    a = b;
+    b = temp;
+}
+
+int main() {
+    int empId1 = 101, empId2 = 205;
+    int room1 = 12, room2 = 18;
+    float priority1 = 2.5, priority2 = 4.5;
+
+    cout << "Before swapping:" << endl;
+    cout << "Employee IDs: " << empId1 << " " << empId2 << endl;
+    cout << "Room Numbers: " << room1 << " " << room2 << endl;
+    cout << "Priorities: " << priority1 << " " << priority2 << endl;
+
+    swapValues(empId1, empId2);
+    swapValues(room1, room2);
+    swapValues(priority1, priority2);
+
+    cout << "\nAfter swapping:" << endl;
+    cout << "Employee IDs: " << empId1 << " " << empId2 << endl;
+    cout << "Room Numbers: " << room1 << " " << room2 << endl;
+    cout << "Priorities: " << priority1 << " " << priority2 << endl;
+    return 0;
+}
