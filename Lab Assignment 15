@@ -1,0 +1,32 @@
+// Experiment 15: File handling using different file modes
+// ios::out  -> create / write file
+// ios::app  -> append (update) file
+// ios::in   -> read file
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    // Create and write
+    fstream file("document.txt", ios::out);
+    file << "Document created by Jayesh" << endl;
+    file << "Enrollment No: ADT26SAIB0077" << endl;
+    file.close();
+    cout << "File created and written." << endl;
+
+    // Update by appending
+    file.open("document.txt", ios::app);
+    file << "This line was added in append mode." << endl;
+    file.close();
+    cout << "File updated in append mode." << endl;
+
+    // Read and display
+    file.open("document.txt", ios::in);
+    string line;
+    cout << "\n--- File Contents ---" << endl;
+    while (getline(file, line)) {
+        cout << line << endl;
+    }
+    file.close();
+    return 0;
+}
