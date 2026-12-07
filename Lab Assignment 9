@@ -1,0 +1,49 @@
+// Experiment 9: Vehicle inheritance
+// Common vehicle details in base class, category details in derived classes.
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    string brand;
+    int modelYear;
+    void displayVehicle() {
+        cout << "Brand: " << brand << endl;
+        cout << "Model Year: " << modelYear << endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    int seats;
+    void displayCar() {
+        displayVehicle();
+        cout << "Number of Seats: " << seats << endl;
+    }
+};
+
+class Bike : public Vehicle {
+public:
+    int engineCC;
+    void displayBike() {
+        displayVehicle();
+        cout << "Engine CC: " << engineCC << endl;
+    }
+};
+
+int main() {
+    Car c1;
+    c1.brand = "Hyundai";
+    c1.modelYear = 2024;
+    c1.seats = 5;
+    cout << "--- Car Details ---" << endl;
+    c1.displayCar();
+
+    Bike b1;
+    b1.brand = "Royal Enfield";
+    b1.modelYear = 2023;
+    b1.engineCC = 350;
+    cout << "\n--- Bike Details ---" << endl;
+    b1.displayBike();
+    return 0;
+}
